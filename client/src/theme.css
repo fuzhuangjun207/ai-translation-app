@@ -1,0 +1,375 @@
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+/* ---------- design tokens: glacier blue on layered neutrals ----------
+   Third-round polish: saturation pulled back across the board — deep
+   space black / blue-grey surfaces carry the layout, glacier blue and a
+   muted clay appear as local accents instead of large color fields. */
+
+/* Dark (deep-space black + glacier blue) is the default theme.
+   Light applies when the user picks 浅色, or picks 跟随系统 on a
+   light-mode device (no data-theme attribute). */
+:root {
+  color-scheme: dark;
+  --bg: #060a12;
+  --bg-glow-1: rgba(64, 110, 165, 0.15);
+  --bg-glow-2: rgba(70, 110, 160, 0.07);
+  --surface: #111b2b;
+  --surface-alt: #1b2940;
+  --card-from: #131e30;
+  --card-to: #0d1626;
+  --card-highlight: rgba(255, 255, 255, 0.045);
+  --text: #edf3fa;
+  --dim: #a7bcd2;
+  --border: rgba(150, 185, 225, 0.14);
+  --accent: #93c7ee;
+  --accent-bright: #6aa8d8;
+  --on-accent: #ffffff;
+  --accent-soft: #182a42;
+  --accent-tint-from: #15253c;
+  --accent-tint-to: #101e31;
+  --warm: #eda184;
+  --warm-soft: #2c2226;
+  --on-warm: #ffffff;
+  --panel-me-from: #16273e;
+  --panel-me-to: #101d30;
+  --panel-them-from: #1e2434;
+  --panel-them-to: #151b29;
+  --success: #6fd3a3;
+  --radius: 20px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 24px -16px rgba(0, 0, 0, 0.55);
+  --shadow-primary: 0 8px 20px -10px rgba(70, 130, 190, 0.45);
+  --shadow-warm: 0 8px 20px -10px rgba(160, 90, 60, 0.4);
+  --nav-bg: rgba(8, 13, 24, 0.88);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #edf1f7;
+  --bg-glow-1: rgba(110, 160, 215, 0.14);
+  --bg-glow-2: rgba(160, 200, 240, 0.1);
+  --surface: #ffffff;
+  --surface-alt: #e7edf4;
+  --card-from: #ffffff;
+  --card-to: #f6f9fc;
+  --card-highlight: rgba(255, 255, 255, 0.7);
+  --text: #16222f;
+  --dim: #4d5f73;
+  --border: rgba(71, 105, 145, 0.15);
+  --accent: #2568ad;
+  --accent-bright: #357cbd;
+  --on-accent: #ffffff;
+  --accent-soft: #e3edf8;
+  --accent-tint-from: #ecf3fb;
+  --accent-tint-to: #e0ecf7;
+  --warm: #b04a2e;
+  --warm-soft: #f8e9e2;
+  --on-warm: #ffffff;
+  --panel-me-from: #e9f1fa;
+  --panel-me-to: #dfeaf6;
+  --panel-them-from: #f3efec;
+  --panel-them-to: #eae5e1;
+  --success: #1c7c4d;
+  --radius: 20px;
+  --shadow-card: 0 1px 2px rgba(20, 45, 80, 0.04), 0 8px 22px -14px rgba(20, 45, 80, 0.16);
+  --shadow-primary: 0 8px 20px -10px rgba(37, 104, 173, 0.45);
+  --shadow-warm: 0 8px 20px -10px rgba(176, 74, 46, 0.4);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not([data-theme="light"]) {
+    color-scheme: light;
+    --bg: #edf1f7;
+    --bg-glow-1: rgba(110, 160, 215, 0.14);
+    --bg-glow-2: rgba(160, 200, 240, 0.1);
+    --surface: #ffffff;
+    --surface-alt: #e7edf4;
+    --card-from: #ffffff;
+    --card-to: #f6f9fc;
+    --card-highlight: rgba(255, 255, 255, 0.7);
+    --text: #16222f;
+    --dim: #4d5f73;
+    --border: rgba(71, 105, 145, 0.15);
+    --accent: #2568ad;
+    --accent-bright: #357cbd;
+    --on-accent: #ffffff;
+    --accent-soft: #e3edf8;
+    --accent-tint-from: #ecf3fb;
+    --accent-tint-to: #e0ecf7;
+    --warm: #b04a2e;
+    --warm-soft: #f8e9e2;
+    --on-warm: #ffffff;
+    --panel-me-from: #e9f1fa;
+    --panel-me-to: #dfeaf6;
+    --panel-them-from: #f3efec;
+    --panel-them-to: #eae5e1;
+    --success: #1c7c4d;
+    --radius: 20px;
+    --shadow-card: 0 1px 2px rgba(20, 45, 80, 0.04), 0 8px 22px -14px rgba(20, 45, 80, 0.16);
+    --shadow-primary: 0 8px 20px -10px rgba(37, 104, 173, 0.45);
+    --shadow-warm: 0 8px 20px -10px rgba(176, 74, 46, 0.4);
+    --nav-bg: rgba(255, 255, 255, 0.88);
+    --space-surface: var(--surface);
+    --space-surface-alt: var(--surface-alt);
+    --space-muted: var(--dim);
+    --space-border: var(--border);
+    --space-accent: var(--accent);
+  }
+}
+
+body {
+  font-family: -apple-system, "SF Pro Text", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, sans-serif;
+  background:
+    radial-gradient(120% 60% at 50% -10%, var(--bg-glow-1), transparent 60%),
+    radial-gradient(90% 45% at 110% 30%, var(--bg-glow-2), transparent 65%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.005em;
+  line-height: 1.5;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  button {
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease,
+      background-color 0.15s ease, color 0.15s ease, border-color 0.2s ease;
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- shared surfaces & controls ---------- */
+
+.card {
+  border-radius: var(--radius);
+  background: linear-gradient(165deg, var(--card-from), var(--card-to));
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
+}
+
+.card-accent {
+  border-radius: var(--radius);
+  background: linear-gradient(165deg, var(--accent-tint-from), var(--accent-tint-to));
+  border: 1px solid color-mix(in srgb, var(--accent-bright) 22%, transparent);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
+}
+
+/* Desaturated steel-glacier primary; reserved for true primary actions. */
+.btn-primary {
+  background: linear-gradient(150deg, #4d84b8, #35648f);
+  box-shadow: var(--shadow-primary);
+}
+
+/* Muted clay; small destructive / stop actions only, never a full panel. */
+.btn-warm {
+  background: linear-gradient(150deg, #b06a50, #8f4f38);
+  box-shadow: var(--shadow-warm);
+}
+
+/* Selected chip / toggle: tinted surface instead of a saturated fill. */
+.chip-selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent-bright) 38%, transparent);
+}
+
+/* Conversation speaker panels: coordinated blue-grey surfaces; the two
+   sides differ by a whisper of tint, identity comes from avatar + label. */
+.panel-me,
+.panel-them {
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+.panel-me {
+  background: linear-gradient(160deg, var(--panel-me-from), var(--panel-me-to));
+}
+.panel-them {
+  background: linear-gradient(160deg, var(--panel-them-from), var(--panel-them-to));
+}
+.panel-listening-me {
+  border-color: color-mix(in srgb, var(--accent-bright) 55%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent-bright) 16%, transparent),
+    var(--shadow-card);
+}
+.panel-listening-them {
+  border-color: color-mix(in srgb, var(--warm) 50%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--warm) 14%, transparent),
+    var(--shadow-card);
+}
+
+/* Refined statistics numerals. */
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.press {
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease,
+    border-color 0.2s ease, box-shadow 0.25s ease;
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238aa3bd' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+/* Soft scan beam: fades at both ends instead of a solid saturated bar. */
+.scan-beam {
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--accent-bright) 85%, transparent) 18%,
+    color-mix(in srgb, var(--accent-bright) 85%, transparent) 82%,
+    transparent
+  );
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--accent-bright) 22%, transparent);
+}
+
+.wave-bar {
+  transition: height 0.09s linear;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-enter 0.34s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.bubble-in {
+  animation: bubble-in 0.3s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+@keyframes status-pop {
+  from { transform: scale(0.82); }
+  to { transform: scale(1.1); }
+}
+.status-pop {
+  animation: status-pop 0.32s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warm) 32%, transparent); }
+  70% { box-shadow: 0 0 0 16px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.recording-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: center;
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+
+@keyframes scan-sweep {
+  0% { top: 4%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 94%; opacity: 0; }
+}
+.scan-line {
+  animation: scan-sweep 2.4s ease-in-out infinite;
+}
+
+@keyframes progress-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+.progress-indeterminate {
+  animation: progress-slide 1.25s ease-in-out infinite;
+}
+
+@keyframes fade-swap {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-swap {
+  animation: fade-swap 0.25s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recording-ring, .eq-bar, .scan-line, .progress-indeterminate,
+  .page-enter, .bubble-in, .fade-swap, .status-pop {
+    animation: none;
+  }
+  .press, .wave-bar, .panel-me, .panel-them {
+    transition: none;
+  }
+  .press:active:not(:disabled),
+  button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+.pb-safe{padding-bottom:env(safe-area-inset-bottom)}

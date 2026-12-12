@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:?set LLM_API_KEY in .env}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_VISION_MODEL: ${LLM_VISION_MODEL:-}
+      STT_API_KEY: ${STT_API_KEY:-}
+      TTS_API_KEY: ${TTS_API_KEY:-}
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      DATABASE_PATH: /data/app.db
+    volumes:
+      - app-data:/data
+    restart: unless-stopped
+volumes:
+  app-data:
